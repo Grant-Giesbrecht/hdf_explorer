@@ -28,12 +28,13 @@ TOME_ICON_NAME = os.path.basename(TOME_ICON)        # 'document.icns'
 
 
 a = Analysis(
-    ['apps/tools/hdf_explorer.py'],
+    ['src/hdf_explorer.py'],
     pathex=[],
     binaries=[],
     datas=[
-    	('document.icns', '.'),
-    	('tome.icns', '.'),
+    	(APP_ICON, '.'),
+    	(HDF_ICON, '.'),
+		(TOME_ICON, '.'),
      ],
     hiddenimports=[],
     hookspath=[],
@@ -116,3 +117,16 @@ app = BUNDLE(
         ],
     },
 )
+
+# -- Post-build: place the document icon where Launch Services looks ------------
+# BUNDLE() has already written dist/HDF Explorer.app at this point, so we can
+# drop document.icns into Contents/Resources/. CFBundleTypeIconFile above refers
+# to it by name.
+_src = os.path.join(SPECPATH, DOC_ICON)
+_resources = os.path.join(DISTPATH, 'HDF Explorer.app', 'Contents', 'Resources')
+if os.path.isfile(_src):
+    os.makedirs(_resources, exist_ok=True)
+    shutil.copy(_src, os.path.join(_resources, DOC_ICON_NAME))
+    print("[spec] copied {} -> {}".format(DOC_ICON_NAME, _resources))
+else:
+    print("[spec] WARNING: {} not found; document icon will be missing".format(_src))
