@@ -122,11 +122,20 @@ app = BUNDLE(
 # BUNDLE() has already written dist/HDF Explorer.app at this point, so we can
 # drop document.icns into Contents/Resources/. CFBundleTypeIconFile above refers
 # to it by name.
-_src = os.path.join(SPECPATH, DOC_ICON)
+_src = os.path.join(SPECPATH, HDF_ICON)
 _resources = os.path.join(DISTPATH, 'HDF Explorer.app', 'Contents', 'Resources')
 if os.path.isfile(_src):
     os.makedirs(_resources, exist_ok=True)
-    shutil.copy(_src, os.path.join(_resources, DOC_ICON_NAME))
-    print("[spec] copied {} -> {}".format(DOC_ICON_NAME, _resources))
+    shutil.copy(_src, os.path.join(_resources, HDF_ICON_NAME))
+    print("[spec] copied {} -> {}".format(HDF_ICON_NAME, _resources))
+else:
+    print("[spec] WARNING: {} not found; document icon will be missing".format(_src))
+
+_src = os.path.join(SPECPATH, TOME_ICON)
+_resources = os.path.join(DISTPATH, 'HDF Explorer.app', 'Contents', 'Resources')
+if os.path.isfile(_src):
+    os.makedirs(_resources, exist_ok=True)
+    shutil.copy(_src, os.path.join(_resources, TOME_ICON_NAME))
+    print("[spec] copied {} -> {}".format(TOME_ICON_NAME, _resources))
 else:
     print("[spec] WARNING: {} not found; document icon will be missing".format(_src))
