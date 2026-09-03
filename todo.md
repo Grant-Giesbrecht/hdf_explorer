@@ -3,9 +3,6 @@
 ---
 ## Soon
 
-### Gaps
-- Windows and Linux app build scripts
-
 ### Feature Requests
 - Ensure opening a file and not editing it:
 	- Does not modify the "modified" date in the system metadata (ie. finder).
